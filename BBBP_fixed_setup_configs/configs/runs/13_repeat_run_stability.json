@@ -1,0 +1,77 @@
+{
+  "run": "13_repeat_run_stability",
+  "milestone_step": 9,
+  "notebook": "notebooks/13_repeat_run_stability.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "table_IV"
+  ],
+  "split_set": null,
+  "circuit": "QMSE 10+2, RY and RXX",
+  "shots_per_circuit": 1024,
+  "random_seeds": {
+    "aer_base": 42,
+    "aer_seed_formula": "42 + molecule_index * 20 + repeat_index; both indices start at zero"
+  },
+  "input_files": [],
+  "output_files": [
+    "step9_fingerprints.npz",
+    "step9_stability_summary.csv",
+    "step9_per_molecule_stability.csv"
+  ],
+  "settings": {
+    "molecules_in_run_order": [
+      {
+        "name": "Aspirin",
+        "smiles": "CC(=O)Oc1ccccc1C(=O)O"
+      },
+      {
+        "name": "Benzene",
+        "smiles": "c1ccccc1"
+      },
+      {
+        "name": "Caffeine",
+        "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O"
+      },
+      {
+        "name": "Dopamine",
+        "smiles": "NCCc1ccc(O)c(O)c1"
+      },
+      {
+        "name": "Glucose",
+        "smiles": "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
+      },
+      {
+        "name": "Glycerol",
+        "smiles": "OCC(O)CO"
+      },
+      {
+        "name": "Ibuprofen",
+        "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1"
+      },
+      {
+        "name": "Nicotine",
+        "smiles": "CN1CCC[C@H]1c1cccnc1"
+      },
+      {
+        "name": "Paracetamol",
+        "smiles": "CC(=O)Nc1ccc(O)cc1"
+      },
+      {
+        "name": "Urea",
+        "smiles": "NC(=O)N"
+      }
+    ],
+    "repeats": 20,
+    "primary_distance": "Euclidean on raw 4096 probabilities",
+    "aggregate": "mean of all between-molecule run-pair distances divided by mean of all within-molecule run-pair distances",
+    "stability_ratio_at_least": 2,
+    "per_molecule_distances": [
+      "euclidean",
+      "cosine"
+    ],
+    "identification": "leave one run out, share credit equally among ties (absolute tolerance 1e-12)"
+  }
+}

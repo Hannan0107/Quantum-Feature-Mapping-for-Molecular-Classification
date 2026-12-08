@@ -1,0 +1,98 @@
+{
+  "run": "06_hyperparameter_sensitivity",
+  "milestone_step": 1,
+  "notebook": "notebooks/06_hyperparameter_sensitivity.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "100",
+  "circuit": "QMSE 10+2, RY and RXX",
+  "shots_per_circuit": 1024,
+  "random_seeds": {
+    "aer": 42,
+    "inner_split": 42,
+    "svm": 42,
+    "forest": 42
+  },
+  "input_files": [
+    "data/original_250_BBBP_molecules.csv",
+    "splits/splits_100.json"
+  ],
+  "output_files": [
+    "results/hyperparam_inner_validation.csv",
+    "results/hyperparam_outer_test.csv"
+  ],
+  "settings": {
+    "inner_split": {
+      "generator": "StratifiedShuffleSplit",
+      "n_splits": 1,
+      "test_size": 0.2,
+      "random_state": 42,
+      "train_rows": 160,
+      "validation_rows": 40,
+      "source": "200 outer training rows only"
+    },
+    "criterion": "mean inner validation accuracy across outer splits",
+    "svm_C_candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "svm_inner_probability": false,
+    "svm_outer": {
+      "class": "SVC",
+      "kernel": "rbf",
+      "C": 10,
+      "gamma": "scale",
+      "probability": true,
+      "random_state": 42,
+      "preprocessing": "StandardScaler fitted on the fitting rows of each split"
+    },
+    "forest_input": {
+      "type": "Morgan bit vector",
+      "radius": 2,
+      "n_bits": 256
+    },
+    "forest_baseline": {
+      "class": "RandomForestClassifier",
+      "n_estimators": 100,
+      "random_state": 42
+    },
+    "forest_grid": {
+      "n_estimators": [
+        300
+      ],
+      "max_features": [
+        "sqrt",
+        0.1,
+        0.3
+      ],
+      "min_samples_leaf": [
+        1,
+        2,
+        4
+      ]
+    },
+    "outer_comparisons": [
+      "published SVM C=10",
+      "baseline forest",
+      "forest selected by mean inner accuracy (excluding baseline from candidates)"
+    ],
+    "selected_forest_in_saved_output": {
+      "n_estimators": 300,
+      "max_features": "sqrt",
+      "min_samples_leaf": 1
+    },
+    "best_inner_C_in_saved_output": 2
+  }
+}

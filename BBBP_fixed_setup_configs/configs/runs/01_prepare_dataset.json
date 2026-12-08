@@ -1,0 +1,38 @@
+{
+  "run": "01_prepare_dataset",
+  "milestone_step": 1,
+  "notebook": "notebooks/01_prepare_dataset.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "raw_BBBP"
+  ],
+  "split_set": null,
+  "circuit": null,
+  "shots_per_circuit": null,
+  "random_seeds": {
+    "sample_per_class": 42,
+    "final_shuffle": 42
+  },
+  "input_files": [
+    "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv"
+  ],
+  "output_files": [
+    "data/original_250_BBBP_molecules.csv"
+  ],
+  "settings": {
+    "drop_missing": [
+      "p_np",
+      "smiles"
+    ],
+    "valid_smiles": "RDKit MolFromSmiles succeeds",
+    "smiles_length_strictly_below": 70,
+    "sample_per_class": 125,
+    "sample_class_order": [
+      1,
+      0
+    ],
+    "shuffle_frac": 1
+  }
+}

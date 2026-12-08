@@ -1,0 +1,69 @@
+{
+  "run": "09_classical_77_features",
+  "milestone_step": 5,
+  "notebook": "notebooks/09_bbbp_77_feature_classical_models.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "100",
+  "circuit": "QMSE 10+2, RY and RXX",
+  "shots_per_circuit": null,
+  "random_seeds": {
+    "svm": 42,
+    "forest": 42
+  },
+  "input_files": [
+    "data/original_250_BBBP_molecules.csv",
+    "splits/splits_100.json",
+    "baseline_test_metrics_100_splits.csv"
+  ],
+  "output_files": [
+    "bbbp_77_features.csv",
+    "step5_test_metrics_100_splits.csv",
+    "step5_paired_comparison_100_splits.csv"
+  ],
+  "settings": {
+    "features": {
+      "ry_angles": 12,
+      "rxx_backbone_pairs": 45,
+      "rxx_summary_pairs": 20,
+      "missing": 0,
+      "repeated_gate": "sum angles"
+    },
+    "svm": {
+      "class": "SVC",
+      "kernel": "rbf",
+      "C": 10,
+      "gamma": "scale",
+      "probability": true,
+      "random_state": 42,
+      "preprocessing": "StandardScaler fitted on the fitting rows of each split"
+    },
+    "forest": {
+      "class": "RandomForestClassifier",
+      "n_estimators": 100,
+      "random_state": 42
+    },
+    "metrics": [
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "F1-Score",
+      "AUC-ROC"
+    ],
+    "comparison": {
+      "gap": "control accuracy minus original simulator accuracy on the same split",
+      "primary_margin": 0.03,
+      "sensitivity_margins": [
+        0.02,
+        0.05
+      ],
+      "clearly_worse_below": -0.08,
+      "se": "sample SD of paired gaps * sqrt(1/100 + 50/200)",
+      "confidence_level": 0.95
+    }
+  }
+}

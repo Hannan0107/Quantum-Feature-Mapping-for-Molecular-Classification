@@ -1,0 +1,29 @@
+{
+  "run": "02_generate_100_splits",
+  "milestone_step": 1,
+  "notebook": "notebooks/02_generate_splits.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "100",
+  "circuit": null,
+  "shots_per_circuit": null,
+  "random_seeds": {
+    "split_generator": 43
+  },
+  "input_files": [
+    "data/original_250_BBBP_molecules.csv"
+  ],
+  "output_files": [
+    "splits/splits_100.json"
+  ],
+  "settings": {
+    "generator": "sklearn.model_selection.StratifiedShuffleSplit",
+    "n_splits": 100,
+    "test_size": 0.2,
+    "random_state": 43
+  }
+}

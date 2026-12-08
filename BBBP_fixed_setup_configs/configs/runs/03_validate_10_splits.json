@@ -1,0 +1,76 @@
+{
+  "run": "03_validate_10_splits",
+  "milestone_step": 1,
+  "notebook": "notebooks/03_svm_rf_validation.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "10",
+  "circuit": "QMSE 10+2, RY and RXX",
+  "shots_per_circuit": 1024,
+  "random_seeds": {
+    "aer": 42,
+    "inner_split": 42,
+    "svm": 42,
+    "forest": 42
+  },
+  "input_files": [
+    "data/original_250_BBBP_molecules.csv",
+    "splits/splits_10.json"
+  ],
+  "output_files": [
+    "classical_simulator_validation_metrics.csv"
+  ],
+  "settings": {
+    "inner_split": {
+      "generator": "StratifiedShuffleSplit",
+      "n_splits": 1,
+      "test_size": 0.2,
+      "random_state": 42,
+      "train_rows": 160,
+      "validation_rows": 40,
+      "source": "200 outer training rows only"
+    },
+    "svm": {
+      "class": "SVC",
+      "kernel": "rbf",
+      "gamma": "scale",
+      "probability": true,
+      "random_state": 42,
+      "preprocessing": "StandardScaler fitted on the fitting rows of each split"
+    },
+    "svm_C_candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "forest": {
+      "class": "RandomForestClassifier",
+      "n_estimators": 100,
+      "random_state": 42
+    },
+    "forest_input": {
+      "type": "Morgan bit vector",
+      "radius": 2,
+      "n_bits": 256
+    },
+    "score_on": "inner validation rows",
+    "metrics": [
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "F1-Score",
+      "AUC-ROC"
+    ]
+  }
+}

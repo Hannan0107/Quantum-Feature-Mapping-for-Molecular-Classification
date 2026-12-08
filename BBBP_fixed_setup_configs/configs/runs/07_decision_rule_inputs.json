@@ -1,0 +1,28 @@
+{
+  "run": "07_decision_rule_inputs",
+  "milestone_step": 3,
+  "notebook": "notebooks/07_decision_rule_inputs.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "100",
+  "circuit": null,
+  "shots_per_circuit": null,
+  "random_seeds": {},
+  "input_files": [
+    "baseline_test_metrics_100_splits.csv",
+    "splits/splits_100.json"
+  ],
+  "output_files": [
+    "decision_rule_inputs.csv"
+  ],
+  "settings": {
+    "difference": "Quantum Simulator minus Classical (RF)",
+    "match_margin": 0.03,
+    "clearly_worse_margin": 0.08,
+    "se": "sample SD of differences * sqrt(1/100 + 50/200)"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "run": "14_paired_model_comparison",
+  "milestone_step": 10,
+  "notebook": "notebooks/14_paired_model_comparison_100_splits.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "100",
+  "circuit": null,
+  "shots_per_circuit": null,
+  "random_seeds": {},
+  "input_files": [
+    "baseline_test_metrics_100_splits.csv",
+    "size_only_test_metrics_100_splits.csv",
+    "step5_test_metrics_100_splits.csv",
+    "step6_no_rxx_test_metrics_100_splits.csv",
+    "step8_split_metrics.csv"
+  ],
+  "output_files": [
+    "step10_paired_results.csv",
+    "step10_model_comparison.csv"
+  ],
+  "settings": {
+    "metrics": [
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "F1-Score",
+      "AUC-ROC"
+    ],
+    "reference": "Quantum Simulator",
+    "shuffle_group": "All",
+    "shuffle_orders": [
+      "shuffle_1",
+      "shuffle_2",
+      "shuffle_3",
+      "shuffle_4",
+      "shuffle_5"
+    ],
+    "shuffle_aggregation": "mean of five seed values within each split",
+    "comparison": {
+      "gap": "control accuracy minus original simulator accuracy on the same split",
+      "primary_margin": 0.03,
+      "sensitivity_margins": [
+        0.02,
+        0.05
+      ],
+      "clearly_worse_below": -0.08,
+      "se": "sample SD of paired gaps * sqrt(1/100 + 50/200)",
+      "confidence_level": 0.95
+    },
+    "tie_round_decimals": 12,
+    "morgan_verdict": "Observation only",
+    "model_rows": 9,
+    "model_by_split_rows": 900
+  }
+}

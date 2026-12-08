@@ -1,0 +1,84 @@
+{
+  "description": "Fixed test setup for the BBBP comparison notebooks.",
+  "repository": "https://github.com/Hannan0107/Quantum-Feature-Mapping-for-Molecular-Classification",
+  "source_branch": "bbbp-model-comparison",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "datasets": {
+    "fixed_250": {
+      "path": "data/original_250_BBBP_molecules.csv",
+      "sha256": "a91b759730df5914dd5162823b493db6e9e24cb9d50c588b6f566c54f90c5419",
+      "row_count": 250,
+      "class_counts": {
+        "0": 125,
+        "1": 125
+      },
+      "smiles_column": "smiles",
+      "label_column": "p_np",
+      "row_id": "Zero-based CSV row position in the saved order."
+    },
+    "raw_BBBP": {
+      "url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv",
+      "cached_as": "BBBP.csv",
+      "historical_hash_source": "step7_collision_config.json / input_sha256 / BBBP.csv"
+    },
+    "table_IV": {
+      "molecule_list": "configs/runs/13_repeat_run_stability.json",
+      "field": "settings.molecules_in_run_order"
+    }
+  },
+  "split_sets": {
+    "10": {
+      "path": "splits/splits_10.json",
+      "sha256": "5784a8e0c651cf5d2abdc91979845e1495a387875230ed47b61165250385a7f2",
+      "generator": "sklearn.model_selection.StratifiedShuffleSplit",
+      "random_state": 42,
+      "n_splits": 10,
+      "test_size": 0.2,
+      "n_train": 200,
+      "n_test": 50,
+      "test_per_class": 25,
+      "dataset": "fixed_250"
+    },
+    "100": {
+      "path": "splits/splits_100.json",
+      "sha256": "fd09b0c7106aca40a4b34c05cb9909ccadade201a4aad16196cd06ba0cf4e0e0",
+      "generator": "sklearn.model_selection.StratifiedShuffleSplit",
+      "random_state": 43,
+      "n_splits": 100,
+      "test_size": 0.2,
+      "n_train": 200,
+      "n_test": 50,
+      "test_per_class": 25,
+      "dataset": "fixed_250"
+    }
+  },
+  "circuits": {
+    "QMSE 10+2, RY and RXX": {
+      "n_qubits": 12,
+      "alpha": 0.1,
+      "electronegativity": {
+        "H": 2.2,
+        "Li": 0.98,
+        "Be": 1.57,
+        "B": 2.04,
+        "C": 2.55,
+        "N": 3.04,
+        "O": 3.44,
+        "F": 3.98,
+        "S": 2.58,
+        "Cl": 3.16
+      },
+      "unknown_element_fallback": 1.0,
+      "input_order": "RDKit atom sequence parsed from input SMILES, except the explicit renumbering in notebook 12.",
+      "backbone": "First 10 atoms each get RY(alpha * electronegativity^2).",
+      "tail": "Alternating tail atoms contribute to RY on qubits 10 and 11, angle (alpha/2) * sum of electronegativities.",
+      "bonds": "RXX(bond order/2) on backbone pairs. A backbone-to-tail bond adds this gate to both summary qubits. Tail-to-tail bonds add no gate."
+    },
+    "QMSE 10+2, RY only": {
+      "based_on": "QMSE 10+2, RY and RXX",
+      "change": "Remove all RXX gates; keep the RY rotations and qubit order."
+    }
+  },
+  "simulated_readout": "Qiskit Aer SamplerV2 on the ideal measured circuit. Each molecule gives 4096 probabilities from normalized bitstring counts.",
+  "provenance": "source_commit identifies the inspected repository snapshot. Historical Colab checkout and package versions are unknown unless present in an original run record."
+}

@@ -1,0 +1,30 @@
+{
+  "run": "02_generate_10_splits",
+  "milestone_step": 1,
+  "notebook": "notebooks/02_generate_splits.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "10",
+  "circuit": null,
+  "shots_per_circuit": null,
+  "random_seeds": {
+    "split_generator": 42
+  },
+  "input_files": [
+    "data/original_250_BBBP_molecules.csv"
+  ],
+  "output_files": [
+    "splits/splits_10.json"
+  ],
+  "settings": {
+    "generator": "sklearn.model_selection.StratifiedShuffleSplit",
+    "n_splits": 10,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "source_note": "The committed notebook is set to 100 splits and seed 43. For this 10-split variant we verified the ordered indices by regenerating them from the fixed CSV with seed 42."
+}

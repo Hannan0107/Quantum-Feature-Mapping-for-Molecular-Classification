@@ -1,0 +1,77 @@
+{
+  "run": "08_size_only_control",
+  "milestone_step": 4,
+  "notebook": "notebooks/08_size_only_control.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250"
+  ],
+  "split_set": "100",
+  "circuit": "QMSE 10+2, RY and RXX",
+  "shots_per_circuit": null,
+  "random_seeds": {
+    "transpiler": 42,
+    "logistic_regression": 42
+  },
+  "input_files": [
+    "data/original_250_BBBP_molecules.csv",
+    "splits/splits_100.json",
+    "baseline_test_metrics_100_splits.csv"
+  ],
+  "output_files": [
+    "size_only_test_metrics_100_splits.csv",
+    "size_only_paired_comparison_100_splits.csv"
+  ],
+  "settings": {
+    "transpile": {
+      "basis_gates": [
+        "cz",
+        "rz",
+        "sx",
+        "x"
+      ],
+      "optimization_level": 1,
+      "seed_transpiler": 42,
+      "device_coupling_map": null
+    },
+    "feature_sets": [
+      [
+        "GetNumHeavyAtoms"
+      ],
+      [
+        "transpiled CZ count"
+      ],
+      [
+        "GetNumHeavyAtoms",
+        "transpiled CZ count"
+      ]
+    ],
+    "model": {
+      "class": "LogisticRegression",
+      "C": 1.0,
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "preprocessing": "StandardScaler fitted on outer training rows",
+    "metrics": [
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "F1-Score",
+      "AUC-ROC"
+    ],
+    "comparison": {
+      "gap": "control accuracy minus original simulator accuracy on the same split",
+      "primary_margin": 0.03,
+      "sensitivity_margins": [
+        0.02,
+        0.05
+      ],
+      "clearly_worse_below": -0.08,
+      "se": "sample SD of paired gaps * sqrt(1/100 + 50/200)",
+      "confidence_level": 0.95
+    }
+  }
+}

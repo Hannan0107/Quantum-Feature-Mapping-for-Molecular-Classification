@@ -1,0 +1,43 @@
+{
+  "run": "11_encoding_collisions",
+  "milestone_step": 7,
+  "notebook": "notebooks/11_encoding_collisions.ipynb",
+  "source_commit": "44724bd224bf2a78d9df4fe9e2f2ce1fdab2fe09",
+  "historical_execution_commit": null,
+  "fixed_setup": "configs/fixed_setup.json",
+  "molecule_sets": [
+    "fixed_250",
+    "raw_BBBP"
+  ],
+  "split_set": null,
+  "circuit": "QMSE 10+2, RY and RXX",
+  "shots_per_circuit": null,
+  "random_seeds": {},
+  "input_files": [
+    "bbbp_77_features.csv",
+    "BBBP.csv"
+  ],
+  "output_files": [
+    "step7_collision_summary.csv",
+    "step7_collision_config.json",
+    "step7_fixed_250_collision_details.csv",
+    "step7_fixed_250_multiple_encodings.csv",
+    "step7_fixed_250_skipped_rows.csv",
+    "step7_raw_BBBP_collision_details.csv",
+    "step7_raw_BBBP_multiple_encodings.csv",
+    "step7_raw_BBBP_skipped_rows.csv"
+  ],
+  "settings": {
+    "representation": "77 angles before sampling",
+    "angle_grid_multiplier": 100000,
+    "absolute_tolerance": 1e-10,
+    "structure_identity": "canonical isomeric SMILES, retaining salts and stereochemistry",
+    "input_order": "SMILES as supplied",
+    "skip_raw": "missing/invalid 0/1 label or invalid/empty molecule",
+    "raw_smiles_length_filter": null,
+    "compare_fixed_against": "bbbp_77_features.csv",
+    "ceiling_drop_threshold": 0.03,
+    "raw_source_url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv"
+  },
+  "original_runtime_record": "step7_collision_config.json"
+}
