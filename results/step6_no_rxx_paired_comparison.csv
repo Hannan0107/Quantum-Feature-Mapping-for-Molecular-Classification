@@ -1,0 +1,2 @@
+Method,Mean accuracy,Mean AUC-ROC,Original simulator mean accuracy,Mean difference,SD of differences,Corrected SE,95% lower,95% upper,Splits better than original,Verdict at 0.02,Primary verdict at 0.03,Verdict at 0.05
+Quantum simulator without RXX,0.6466,0.7016319999999999,0.7587999999999998,-0.11220000000000001,0.07444854504008698,0.037961458391799485,-0.18752376924500008,-0.036876230754999934,4,clearly worse,clearly worse,clearly worse

@@ -1,0 +1,2 @@
+Distance metric,Molecules,Repeats per molecule,Shots per repeat,Within-molecule comparisons,Between-molecule comparisons,Mean within-molecule distance,Mean between-molecule distance,Between / within ratio,Stability threshold,Meets stability rule
+euclidean,10,20,1024,1900,18000,0.04354878206349701,0.15257294670170252,3.503495148939896,2.0,True

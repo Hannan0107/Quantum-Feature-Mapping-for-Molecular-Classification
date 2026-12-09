@@ -1,0 +1,2 @@
+Original accuracy,Shuffled accuracy,Mean paired gap,Corrected SE,95% lower,95% upper,Splits better after averaging seeds,Verdict at 0.02,Primary verdict at 0.03,Verdict at 0.05
+0.7587999999999999,0.5561200000000002,-0.20268,0.03092954156488811,-0.2640509206754434,-0.1413090793245566,0,clearly worse,clearly worse,clearly worse

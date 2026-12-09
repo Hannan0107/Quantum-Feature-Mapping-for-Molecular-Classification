@@ -1,0 +1,1 @@
+source_row,smiles,structure,label,encoding_id,n_heavy_atoms,n_encoded_atoms,has_tail,n_rows,n_structures,n_ones,n_zeros,forced_errors,collision,conflicting_collision

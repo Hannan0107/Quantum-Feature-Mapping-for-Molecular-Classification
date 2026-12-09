@@ -1,0 +1,6 @@
+Seed,Rows with changed atom order,Rows with a tail,Tail rows with different atoms in first 10,Tail rows with changed RY vector
+1,250,238,238,238
+2,250,238,238,236
+3,250,238,236,238
+4,250,238,238,237
+5,250,238,238,237

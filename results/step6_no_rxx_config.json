@@ -1,0 +1,39 @@
+{
+  "experiment": "Step 6: original atom rotations with all RXX gates removed",
+  "alpha": 0.1,
+  "electronegativity": {
+    "H": 2.2,
+    "Li": 0.98,
+    "Be": 1.57,
+    "B": 2.04,
+    "C": 2.55,
+    "N": 3.04,
+    "O": 3.44,
+    "F": 3.98,
+    "S": 2.58,
+    "Cl": 3.16
+  },
+  "fallback_electronegativity": 1.0,
+  "qubits": 12,
+  "shots": 1024,
+  "simulator_seed": 42,
+  "svm": {
+    "kernel": "rbf",
+    "C": 10,
+    "gamma": "scale",
+    "probability": true,
+    "random_state": 42
+  },
+  "input_file_sha256": {
+    "original_250_BBBP_molecules.csv": "a91b759730df5914dd5162823b493db6e9e24cb9d50c588b6f566c54f90c5419",
+    "splits_100.json": "b4697622abbb8481d33f2af531fce048ac31be68e2234c7fa37fa3fcdef038cc"
+  },
+  "versions": {
+    "rdkit": "2026.9.3",
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3"
+  }
+}

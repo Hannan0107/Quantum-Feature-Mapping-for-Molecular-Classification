@@ -1,0 +1,11 @@
+source_row,smiles,structure,label,encoding_id,n_heavy_atoms,n_encoded_atoms,has_tail
+128,C2=C(C1=C(NC(C1)=O)C=C2)CCN(CCC)CCC,CCCN(CCC)CCc1cccc2c1CC(=O)N2,1,128,19,19,True
+129,CCCN(CCc1c2c(ccc1)NC(=O)C2)CCC,CCCN(CCC)CCc1cccc2c1CC(=O)N2,1,129,19,19,True
+155,COc1ccc2n(c(C)c(CC(O)=O)c2c1)C(=O)c3ccc(Cl)cc3,COc1ccc2c(c1)c(CC(=O)O)c(C)n2C(=O)c1ccc(Cl)cc1,0,155,25,25,True
+191,C1=CC(=CC2=C1[N](C(=C2CC(O)=O)C)C(C3=CC=C(Cl)C=C3)=O)OC,COc1ccc2c(c1)c(CC(=O)O)c(C)n2C(=O)c1ccc(Cl)cc1,1,191,25,25,True
+102,c1c(nc2n1cccc2)CCN,NCCc1cn2ccccc2n1,0,102,12,12,True
+145,NCCc1cn2c(n1)cccc2,NCCc1cn2ccccc2n1,0,145,12,12,True
+2,OCCN1CCN(CC\C=C/2c3ccccc3Sc4ccc(Cl)cc24)CC1,OCCN1CCN(CC/C=C2/c3ccccc3Sc3ccc(Cl)cc32)CC1,1,2,27,27,True
+154,C1=C(Cl)C=CC3=C1\C(C2=C(C=CC=C2)S3)=C/CCN4CCN(CCO)CC4,OCCN1CCN(CC/C=C2/c3ccccc3Sc3ccc(Cl)cc32)CC1,1,154,27,27,True
+52,C1CN2CCC1C(C2)CN3c4ccccc4Sc5ccccc35,c1ccc2c(c1)Sc1ccccc1N2CC1CN2CCC1CC2,0,52,23,23,True
+247,C1=CC=CC2=C1SC5=C(N2CC3C4CCN(C3)CC4)C=CC=C5,c1ccc2c(c1)Sc1ccccc1N2CC1CN2CCC1CC2,1,247,23,23,True
