@@ -1,0 +1,11 @@
+{
+  "name": "cleaned",
+  "config_dir": "BBBP_fixed_setup_configs/configs",
+  "source": "custom",
+  "csv": "data/cleaned_BBBP.csv",
+  "smiles_column": "smiles",
+  "label_column": "p_np",
+  "output_dir": "results/cleaned",
+  "raw_csv": "data/BBBP.csv",
+  "raw_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662"
+}
