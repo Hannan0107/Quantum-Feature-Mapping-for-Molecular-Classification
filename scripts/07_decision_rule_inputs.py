@@ -18,7 +18,7 @@ def main(exp):
     CLEARLY_WORSE_MARGIN = exp.settings["clearly_worse_margin"]
 
     # --- 1. Per-split accuracies, one column per method ---
-    df = pd.read_csv(METRICS_FILE)
+    df = pd.read_csv(exp.input_paths[METRICS_FILE])
     accuracy = df.pivot(index="Split", columns="Method", values="Accuracy")
     reference = accuracy[REFERENCE].to_numpy()
     control = accuracy[CONTROL].to_numpy()

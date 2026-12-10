@@ -17,7 +17,7 @@ def main(exp):
     # 1. Files and settings from Step 5
     # ============================================================
 
-    FIXED_FILE = Path("bbbp_77_features.csv")
+    FIXED_FILE = exp.input_paths["bbbp_77_features.csv"]
     RAW_FILE = exp.raw
     RAW_URL = exp.setup["datasets"]["raw_BBBP"]["url"]
     ALPHA = exp.circuit["alpha"]

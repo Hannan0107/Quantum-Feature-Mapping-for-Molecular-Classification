@@ -29,6 +29,10 @@ def save(path, obj):
     path.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def config_hash(obj):
+    return digest(json.dumps(obj, sort_keys=True).encode())
+
+
 def check_archive(path, expected):
     # A Windows checkout can add CRLFs without changing the rows.
     data = path.read_bytes()
@@ -77,7 +81,7 @@ class Experiment:
                 "Choose archive or custom. Use a different dataset name for custom data."
             )
         self.out = (ROOT / profile["output_dir"]).resolve()
-        if self.out == ROOT or self.out in (ROOT / "data", ROOT / "splits", ROOT / "scripts"):
+        if self.out in (ROOT, ROOT / "results", ROOT / "data", ROOT / "splits", ROOT / "scripts"):
             raise ValueError("Choose a dedicated results directory.")
         self.base = ROOT / profile["config_dir"]
         self.setup = load(self.base / "fixed_setup.json")
@@ -94,6 +98,8 @@ class Experiment:
         self.shots = self.run["shots_per_circuit"]
         self.out.mkdir(parents=True, exist_ok=True)
         self.inputs = {}
+        self.input_paths = {}
+        self.archived_inputs = {}
         if number != 13:
             self.prepare_data()
         if self.run["split_set"]:
@@ -103,14 +109,9 @@ class Experiment:
         for filename in self.run["input_files"]:
             if filename.startswith(("http", "data/", "splits/")) or filename == "BBBP.csv":
                 continue
-            path = self.out / Path(filename).name
-            if not path.is_file():
-                raise FileNotFoundError(f"Run the earlier experiment that writes {path} first.")
-            self.inputs[path.name] = digest(path.read_bytes())
+            self.resolve_result(Path(filename).name)
         if number == 12:
-            baseline = self.out / self.settings["optional_baseline_accuracy_check"]
-            if baseline.exists():
-                self.inputs[baseline.name] = digest(baseline.read_bytes())
+            self.resolve_result(self.settings["optional_baseline_accuracy_check"], optional=True)
         if "comparison" in self.settings:
             self.comparison = self.settings["comparison"]
             self.primary = self.comparison["primary_margin"]
@@ -123,6 +124,41 @@ class Experiment:
                 < -self.comparison["clearly_worse_below"]
             ):
                 raise ValueError("Check comparison margins in the run settings.")
+
+    def resolve_result(self, name, optional=False):
+        """Use this dataset's local result first, then its configured fixed-study archive."""
+        path = self.out / name
+        manifest_path = self.profile.get("reference_manifest") if self.archive else None
+        if not path.is_file() and manifest_path:
+            manifest = load(ROOT / manifest_path)
+            entry = manifest["files"].get(name)
+            if entry is not None:
+                folder = ROOT / manifest["directory"]
+                candidate = folder / name
+                same_setup = config_hash(self.setup) == manifest["fixed_setup"]
+                same_settings = all(
+                    config_hash(load(self.base / "runs" / template)) == manifest["templates"][template]
+                    for template in entry["templates"]
+                )
+                if candidate.is_file() and same_setup and same_settings:
+                    check_archive(candidate, entry["sha256"])
+                    path = candidate
+                    self.archived_inputs[name] = manifest["source_commit"]
+                    print(f"Reading saved fixed-study input: {name}")
+        if not path.is_file():
+            if optional:
+                return
+            writers = []
+            for template in sorted((self.base / "runs").glob("*.json")):
+                outputs = load(template)["output_files"]
+                if name in [Path(item).name for item in outputs]:
+                    writers.append(template.name[:2])
+            hint = " or ".join(writers)
+            raise FileNotFoundError(
+                f"Missing {name} in {self.out}. Run script {hint} with this dataset's config first."
+            )
+        self.input_paths[name] = path
+        self.inputs[name] = digest(path.read_bytes())
 
     def prepare_data(self):
         import pandas as pd
@@ -244,7 +280,10 @@ class Experiment:
             with urlopen(url, timeout=60) as response:
                 data = response.read()
         if digest(data) != self.profile["raw_sha256"]:
-            raise ValueError("Raw BBBP file differs from the recorded download. Check the source.")
+            # Git can check out CSVs with Windows line endings.
+            data = data.replace(b"\r\n", b"\n")
+            if digest(data) != self.profile["raw_sha256"]:
+                raise ValueError("Raw BBBP file differs from the recorded download. Check the source.")
         if cached.resolve() != self.raw.resolve():
             self.raw.write_bytes(data)
         self.inputs["BBBP.csv"] = digest(data)
@@ -303,6 +342,7 @@ class Experiment:
             "n_train": getattr(self, "n_train", None),
             "n_test": getattr(self, "n_test", None),
             "input_sha256": self.inputs,
+            "archived_input_commits": self.archived_inputs,
             "output_sha256": outputs,
             "python": platform.python_version(),
             "packages": package_versions(),

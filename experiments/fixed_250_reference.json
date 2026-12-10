@@ -1,0 +1,54 @@
+{
+  "directory": "results",
+  "source_commit": "b1971ca4f8a462b8fa05293337bcfa6679daad0f",
+  "fixed_setup": "05166938282a0802b37946cde235b658b5fc5d35f908aacf3f1cf1a6318973f1",
+  "templates": {
+    "05_baseline_100_splits.json": "286658318360927a21a6c3da709d2cd49809d54183cff0a3005f30258b250398",
+    "08_size_only_control.json": "77e7b7635f28ba91e4713e3ff30c1d3e5bb9ff95e7eef93550f1e02437a11ac9",
+    "09_classical_77_features.json": "00960e6171f3335f20741d31749b71bd330abfab32ffea0e17e84e7bb6dd732b",
+    "10_no_rxx_control.json": "1064fd3324a092347c4599bbe82cd9fa63bebd97320dba51d26af4cbeab5df74",
+    "12_atom_ordering_sensitivity.json": "62d8eb5612f4a82c9795d52f24429ca40630bf5cdda8638f3e19c95d0b828a45"
+  },
+  "files": {
+    "baseline_test_metrics_100_splits.csv": {
+      "sha256": "297ccffa7ca84dd53dff4288871dc12c4511ffb50de82e545ad5e76f2a1dfe0d",
+      "templates": [
+        "05_baseline_100_splits.json"
+      ]
+    },
+    "size_only_test_metrics_100_splits.csv": {
+      "sha256": "21a88e9ac5eb306309e27ea6752e1675c724b341815626d52c3d66d2b2904e5f",
+      "templates": [
+        "05_baseline_100_splits.json",
+        "08_size_only_control.json"
+      ]
+    },
+    "bbbp_77_features.csv": {
+      "sha256": "6474d2950149b8e15c1ca3456300ca934e77d18fd63ba7e9559ef3ffeb87a265",
+      "templates": [
+        "09_classical_77_features.json"
+      ]
+    },
+    "step5_test_metrics_100_splits.csv": {
+      "sha256": "c39c44ba208bf3c8401f22041c971b597b7e111faf033cef21bb5c359057e206",
+      "templates": [
+        "05_baseline_100_splits.json",
+        "09_classical_77_features.json"
+      ]
+    },
+    "step6_no_rxx_test_metrics_100_splits.csv": {
+      "sha256": "eae51500cd38f95841435de14098f030d8f247a17580acfab2146638e0634262",
+      "templates": [
+        "05_baseline_100_splits.json",
+        "10_no_rxx_control.json"
+      ]
+    },
+    "step8_split_metrics.csv": {
+      "sha256": "8084ee896158b67ddf3ea8a12fe461a70dd12b332077fb0747b8bad472e2ac40",
+      "templates": [
+        "05_baseline_100_splits.json",
+        "12_atom_ordering_sensitivity.json"
+      ]
+    }
+  }
+}

@@ -17,6 +17,33 @@ git clone --branch bbbp-model-comparison --single-branch https://github.com/Hann
 cd BBBP
 ```
 
+### Run one script
+
+From the repository root on Windows, list the scripts or run one by its number.
+
+```bat
+run_bbbp.cmd --list
+run_bbbp.cmd --script 09
+```
+
+Script 09 trains the classical models on 77 circuit features. Script 14 builds the final
+comparison table. Each command starts only the selected analysis. On the fixed dataset,
+it reads any prerequisite tables from the current run folder first, then from the saved
+study results in `results/`. New output goes to `results/fixed_250/`.
+
+After installing the dependencies, the same selection works with Python on any platform.
+
+```sh
+python scripts/run_all.py --script 14
+python scripts/run_all.py --script 02 --splits 10
+python scripts/run_all.py --script 05 --config experiments/cleaned.example.json
+```
+
+The last example runs the 100-split baseline on the cleaned CSV. For cleaned data,
+scripts 07–10 use that dataset’s baseline from 05, script 11 needs its 77-feature file
+from 09, and script 14 needs the results of 05, 08, 09, 10 and 12. Each of those scripts
+can be run individually.
+
 ### Windows Command Prompt
 
 With the Windows Python launcher (`py`) installed, run
@@ -42,7 +69,7 @@ python3.12 -m venv .venv-bbbp
 
 To run the full study, omit `--comparison-only` from the last command above. On Windows, run `run_bbbp.cmd`. On Linux or macOS, run `.venv-bbbp/bin/python scripts/run_all.py`.
 
-The full run includes the comparison, hyperparameter checks, encoding collisions, and repeated simulations. It downloads [raw BBBP from DeepChem](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv) if needed. The comparison alone uses the data included in this branch.
+The full run includes the comparison, hyperparameter checks, encoding collisions, and repeated simulations. It uses the archived raw BBBP CSV and downloads [raw BBBP from DeepChem](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv) if that copy is missing. The comparison alone uses the data included in this branch.
 
 ## Where to find the results
 

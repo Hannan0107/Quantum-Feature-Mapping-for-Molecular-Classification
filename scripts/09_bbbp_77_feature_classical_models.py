@@ -149,7 +149,7 @@ def main(exp):
     # 1. Load the 100 saved splits and their quantum reference accuracies.
     splits = exp.splits
 
-    baseline = pd.read_csv("baseline_test_metrics_100_splits.csv")
+    baseline = pd.read_csv(exp.input_paths["baseline_test_metrics_100_splits.csv"])
     reference = (
         baseline.loc[baseline["Method"] == "Quantum Simulator", ["Split", "Accuracy"]]
         .set_index("Split")

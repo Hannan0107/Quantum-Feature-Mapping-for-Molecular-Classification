@@ -74,7 +74,7 @@ def main(exp):
     tables = []
 
     for filename, methods in inputs.items():
-        frame = pd.read_csv(DATA / filename)
+        frame = pd.read_csv(exp.input_paths[filename])
         checked = check_scores(frame, "Method", methods, filename)
         tables.append(checked)
 
@@ -90,7 +90,7 @@ def main(exp):
     # ============================================================
 
     filename = "step8_split_metrics.csv"
-    order_scores = pd.read_csv(DATA / filename)
+    order_scores = pd.read_csv(exp.input_paths[filename])
 
     # Notebook 12 uses shorter names for these two columns.
     order_scores = order_scores.rename(columns={"AUC": "AUC-ROC", "F1": "F1-Score"})

@@ -28,7 +28,8 @@ def main(exp):
     # 1. Configuration
     DATA = exp.data
     SPLITS = exp.split_file
-    BASELINE = Path(exp.settings["optional_baseline_accuracy_check"])
+    baseline_name = exp.settings["optional_baseline_accuracy_check"]
+    BASELINE = exp.input_paths.get(baseline_name, exp.out / baseline_name)
     ORDER_SEEDS = exp.seeds["atom_order"]
     SIM_SEED = exp.seeds["aer"]
     SHOTS = exp.shots

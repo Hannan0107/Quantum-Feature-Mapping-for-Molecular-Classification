@@ -163,7 +163,7 @@ def main(exp):
     from scipy.stats import t
 
     control = pd.read_csv("step6_no_rxx_test_metrics_100_splits.csv")
-    baseline = pd.read_csv("baseline_test_metrics_100_splits.csv")
+    baseline = pd.read_csv(exp.input_paths["baseline_test_metrics_100_splits.csv"])
 
     reference = baseline.loc[
         baseline["Method"] == "Quantum Simulator", ["Split", "Accuracy"]

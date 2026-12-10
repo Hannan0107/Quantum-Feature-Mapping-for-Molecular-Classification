@@ -46,7 +46,7 @@ def main(exp):
     # 3. Load the quantum simulator's test accuracy for each split
     # ============================================================
 
-    baseline = pd.read_csv(BASELINE_FILE)
+    baseline = pd.read_csv(exp.input_paths[BASELINE_FILE])
 
     reference_rows = baseline.loc[
         baseline["Method"] == REFERENCE_METHOD, ["Split", "Accuracy"]

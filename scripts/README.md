@@ -6,14 +6,7 @@ Jupyter, Colab login, IBM account or quantum hardware is involved.
 
 ## Start on Windows
 
-Use 64-bit Python 3.12 with the Windows Python launcher. Extract the contents
-of the scripts ZIP directly into the repository folder. The new
-`run_bbbp.cmd`, `scripts` and `experiments` must sit beside the existing
-`notebooks`, `data`, `splits` and `BBBP_fixed_setup_configs` folders.
-If you already made your own scripts, back those up before merging.
-
-For a fresh copy, first run the following in CMD, then extract the ZIP into
-the new folder.
+Use 64-bit Python 3.12 with the Windows Python launcher. Open CMD and clone the branch.
 
 ```bat
 git clone --branch bbbp-model-comparison --single-branch https://github.com/Hannan0107/Quantum-Feature-Mapping-for-Molecular-Classification.git BBBP
@@ -72,7 +65,19 @@ Table IV molecules.
 
 ## Run one script or use a different operating system
 
-For example, after the Windows check, run either of the following commands.
+To see the available scripts, run `run_bbbp.cmd --list`. For one analysis,
+pass its number, for example `run_bbbp.cmd --script 09`. On a configured Python
+environment, `python scripts/run_all.py --script 09` does the same.
+Add `--config experiments/cleaned.example.json` to use the cleaned dataset.
+For scripts 02 and 03 you can also choose a split set, for example
+`run_bbbp.cmd --script 02 --splits 10`.
+
+On the fixed dataset, scripts read prerequisites from this profile’s run folder
+or from the published `results/` files. Each run record names the archived
+inputs it used. On a cleaned dataset, generate the prerequisite outputs listed
+below under the same profile. Selecting a number runs only that script.
+
+You can also run its Python file directly.
 
 ```bat
 .venv-bbbp\Scripts\python.exe scripts\04_baseline_reproduction_10_splits.py
@@ -81,8 +86,7 @@ For example, after the Windows check, run either of the following commands.
 
 Scripts 02 and 03 default to both split sets. Their `--splits` choices are
 `10`, `100` and `both`. Every numbered script accepts `--config` with a dataset
-profile. Run the prerequisite scripts first if you use the numbered files
-individually.
+profile.
 
 On Linux or macOS with Python 3.12, run
 
@@ -135,7 +139,7 @@ python3.12 -m venv .venv-bbbp
   and the Git commit if available. The historical template describes the
   original notebook. The profile and actual sizes describe the current run.
 - The full original run downloads raw BBBP from DeepChem if needed. You can
-  place an unmodified copy at `data/BBBP.csv` first. Its SHA-256 is checked.
+  use the supplied copy at `results/BBBP.csv`. Its SHA-256 is checked.
   The comparison-only path needs no dataset download after cloning the branch.
 - `requirements.txt` lists direct dependencies. `requirements-lock.txt` records
   the full environment used for testing on Linux with Python 3.12. Windows
